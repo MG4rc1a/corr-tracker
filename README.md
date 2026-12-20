@@ -33,7 +33,7 @@ Los planes de estudio en PDF suelen ser difíciles de seguir cuando una materia 
 
 ## Modelo de datos
 
-El diagrama de clases del dominio se encuentra en [`/docs/modelo.puml`](./docs/modelo.puml).
+El diagrama de clases del dominio se encuentra en [`/docs/diagram.png`](./docs/diagram.png).
 
 Las entidades principales son `Carrera`, `PlanEstudio`, `Materia`, `MateriaEnPlan` y `Correlatividad`. Separar `Materia` (identificada por su código) de `MateriaEnPlan` permite que una misma materia pertenezca a varias carreras o versiones de plan con distinta ubicación o requisitos, manteniendo un único registro de progreso por código.
 
