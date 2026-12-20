@@ -1,10 +1,10 @@
 {
   "carrera": {
     "id": "univ:ejemplo",
-    "nombre": "Carrera de Ejemplo",
+    "nombre": "Carrera Ejemplo",
     "sigla": "EJ",
     "universidad": "Universidad Ejemplo",
-    "facultad": "Facultad de Ciencias Ejemplo"
+    "facultad": "Facultad de Ejemplos"
   },
   "materias": [
     {
