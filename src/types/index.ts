@@ -13,6 +13,13 @@ export type EstadoRequerido = 'REGULAR' | 'APROBADA'
 
 export type EstadoEstudiante = 'LIBRE' | 'CURSANDO' | 'REGULAR' | 'APROBADA'
 
+export type EstadoVisualMateria =
+  | 'BLOQUEADA'
+  | 'HABILITADA'
+  | 'CURSANDO'
+  | 'REGULAR'
+  | 'APROBADA'
+
 // Entidades principales del dominio
 
 export interface Carrera {
