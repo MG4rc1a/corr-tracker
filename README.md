@@ -1,32 +1,60 @@
-# React + TypeScript + Vite
+# Corr-Tracker
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web interactiva para visualizar planes de estudio universitarios y sus correlatividades en forma de grafo, permitiendo ver qué materias están habilitadas según el progreso del estudiante.
 
-Currently, two official plugins are available:
+> Proyecto en desarrollo (MVP).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funcionalidades planificadas
 
-## React Compiler
+- **Layout ordenado:** Grilla fija de arriba hacia abajo por Año y Cuatrimestre (con soporte para materias anuales).
+- **Dos vistas separadas:** Correlatividades para **Cursar** y para **Rendir Final**.
+- **Interacción limpia:** Al hacer *hover* sobre una materia se resaltan sus correlativas y las materias que desbloquea.
+- **Seguimiento de progreso:** Un clic cicla el estado de la materia (`Libre → Regular → Aprobada → Libre`), guardado en `localStorage`.
+- **A futuro:**
+  - Modo Simulador (progreso temporal en memoria con estado `Cursando`).
+  - Carga de carreras mediante archivos JSON declarativos.
+  - Mezcla de múltiples carreras agrupando materias por `id`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stack tecnológico
 
-## Expanding the Oxlint configuration
+- [React](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/) + [Vite](https://vite.dev/)
+- [Tailwind CSS](https://tailwindcss.com/)
+- [OxLint](https://oxc.rs/)
+- Persistencia local con `localStorage`
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
+## Cómo correrlo localmente
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### Otros scripts disponibles
+
+```bash
+npm run build   # Compila TypeScript y genera el build de producción
+npm run lint    # Ejecuta OxLint
+npm run preview # Previsualiza el build de producción
+```
+
+## Estructura del proyecto
+
+```text
+├── docs/
+│   ├── diagram.puml    # Fuente PlantUML del modelo de dominio
+│   └── diagram.png     # Imagen exportada del diagrama UML
+└── src/
+    ├── assets/         # Recursos estáticos
+    ├── components/     # Componentes de interfaz
+    ├── logic/          # Lógica de correlatividades y estado
+    ├── types/          # Tipos TypeScript del dominio
+    ├── App.tsx
+    ├── index.css
+    └── main.tsx
+```
+
+## Modelo de dominio
+
+El diagrama UML se encuentra en [docs/diagram.puml](docs/diagram.puml):
+
+![Diagrama UML de Corr-Tracker](docs/diagram.png)

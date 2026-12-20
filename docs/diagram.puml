@@ -1,0 +1,95 @@
+@startuml
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+enum RegimenMateria {
+  CUATRIMESTRAL
+  ANUAL
+}
+
+enum TipoMateria {
+  OBLIGATORIA
+  OPTATIVA
+  ELECTIVA
+  IDIOMA
+  TESIS
+}
+
+enum TipoVista {
+  CURSAR
+  FINAL
+}
+
+enum EstadoRequerido {
+  REGULAR
+  APROBADA
+}
+
+enum EstadoEstudiante {
+  LIBRE
+  CURSANDO
+  REGULAR
+  APROBADA
+}
+
+class Carrera {
+  +id: string
+  +nombre: string
+  +sigla: string
+  +universidad: string
+  +facultad: string
+}
+
+class PlanEstudio {
+  +id: string
+  +version: string
+  +anioVigencia: number
+  +activo: boolean
+}
+
+class Materia {
+  +id: string            ' ej: "unrc:3375"
+  +codigo: string        ' ej: "3375"
+  +nombre: string        ' ej: "Introducción a los Algoritmos"
+  +nombreCorto: string?  ' ej: "Intro. Algoritmos" (opcional)
+}
+
+class MateriaEnPlan {
+  +id: string
+  +anio: number
+  +cuatrimestre: number?   ' null si es ANUAL
+  +regimen: RegimenMateria
+  +tipo: TipoMateria
+}
+
+class ReglaEspecial {
+  +descripcion: string
+  +tipoVista: TipoVista
+  +minAprobadas: number?
+  +minRegulares: number?
+}
+
+class Correlatividad {
+  +tipoVista: TipoVista
+  +estadoRequerido: EstadoRequerido
+}
+
+class ProgresoEstudiante {
+  +estadosPorMateria: Map<string, EstadoEstudiante>
+  +obtenerEstado(materiaId: string): EstadoEstudiante
+  +cambiarEstado(materiaId: string, nuevo: EstadoEstudiante): void
+  +clonar(): ProgresoEstudiante
+  +exportarJSON(): string
+  +importarJSON(json: string): void
+}
+
+Carrera "1" *-- "1..*" PlanEstudio : tiene >
+PlanEstudio "1" *-- "1..*" MateriaEnPlan : define >
+Materia "1" -- "1..*" MateriaEnPlan : se dicta como >
+
+MateriaEnPlan "1" *-- "0..*" Correlatividad : origen >
+Correlatividad "0..*" --> "1" MateriaEnPlan : requisito >
+
+MateriaEnPlan "1" *-- "0..*" ReglaEspecial : evalúa >
+ProgresoEstudiante ..> Materia : rastrea por id >
+@enduml
