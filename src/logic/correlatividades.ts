@@ -53,13 +53,17 @@ const RANGO_ESTADO: Record<EstadoEstudiante, number> = {
 }
 
 /**
- * Actualiza el estado de una materia y, si se marca como REGULAR o APROBADA,
- * propaga hacia atrás (backtracking) el estado mínimo requerido a sus correlativas
- * sin degradar materias que ya estén en un estado igual o superior.
+ * Actualiza el estado de una materia y mantiene la consistencia del grafo en ambos sentidos:
  *
- * - Al marcar REGULAR: satisface correlativas de vista CURSAR.
- * - Al marcar APROBADA: satisface correlativas de vista FINAL y CURSAR.
- * - Al marcar LIBRE o CURSANDO: solo actualiza la materia seleccionada.
+ * - **Hacia atrás (promoción):** al marcar REGULAR o APROBADA, promueve recursivamente
+ *   las correlativas al estado mínimo requerido (sin degradar estados superiores).
+ *   - REGULAR satisface correlativas de vista CURSAR.
+ *   - APROBADA satisface correlativas de vista FINAL y CURSAR.
+ *
+ * - **Hacia adelante (degradación):** al bajar el estado (ej. APROBADA → LIBRE),
+ *   revisa las materias que dependen de ella y las ajusta si dejan de cumplir sus requisitos
+ *   (una APROBADA baja a REGULAR si aún cumple CURSAR, o a LIBRE si no; una REGULAR/CURSANDO
+ *   baja a LIBRE si deja de cumplir CURSAR).
  */
 export function aplicarEstadoConCorrelativas(
   plan: PlanEstudio,
@@ -71,12 +75,58 @@ export function aplicarEstadoConCorrelativas(
   const target = mepPorId.get(materiaEnPlanId)
   if (!target) return progreso
 
-  if (nuevoEstado === 'LIBRE' || nuevoEstado === 'CURSANDO') {
-    return actualizarEstadoProgreso(progreso, target.materiaId, nuevoEstado)
-  }
-
+  const estadoPrevio = obtenerEstadoProgreso(progreso, target.materiaId)
   let resultado: ProgresoEstudianteData = { ...progreso }
 
+  // 1) Propagación hacia adelante si se bajó el estado
+  if (RANGO_ESTADO[nuevoEstado] < RANGO_ESTADO[estadoPrevio]) {
+    resultado = actualizarEstadoProgreso(resultado, target.materiaId, nuevoEstado)
+
+    const cumpleVista = (mep: MateriaEnPlan, tipoVista: TipoVista): boolean =>
+      mep.correlativas
+        .filter((c) => c.tipoVista === tipoVista)
+        .every((cor) => {
+          const reqMep = mepPorId.get(cor.requisitoId)
+          if (!reqMep) return true
+          return cumpleEstadoRequerido(
+            obtenerEstadoProgreso(resultado, reqMep.materiaId),
+            cor.estadoRequerido,
+          )
+        })
+
+    let huboCambios = true
+    while (huboCambios) {
+      huboCambios = false
+      for (const mep of plan.materias) {
+        const estadoMep = obtenerEstadoProgreso(resultado, mep.materiaId)
+        if (estadoMep === 'LIBRE') continue
+
+        const cumpleCursar = cumpleVista(mep, 'CURSAR')
+        const cumpleFinal = cumpleVista(mep, 'FINAL')
+
+        if (estadoMep === 'APROBADA' && (!cumpleCursar || !cumpleFinal)) {
+          const degradado: EstadoEstudiante = cumpleCursar ? 'REGULAR' : 'LIBRE'
+          resultado = actualizarEstadoProgreso(resultado, mep.materiaId, degradado)
+          huboCambios = true
+        } else if (
+          (estadoMep === 'REGULAR' || estadoMep === 'CURSANDO') &&
+          !cumpleCursar
+        ) {
+          resultado = actualizarEstadoProgreso(resultado, mep.materiaId, 'LIBRE')
+          huboCambios = true
+        }
+      }
+    }
+
+    return resultado
+  }
+
+  // 2) Si es LIBRE o CURSANDO sin degradación, solo actualiza la materia
+  if (nuevoEstado === 'LIBRE' || nuevoEstado === 'CURSANDO') {
+    return actualizarEstadoProgreso(resultado, target.materiaId, nuevoEstado)
+  }
+
+  // 3) Propagación hacia atrás (promoción) si se subió a REGULAR o APROBADA
   const promover = (mepId: string, estadoMinimo: EstadoEstudiante): void => {
     const mep = mepPorId.get(mepId)
     if (!mep) return
@@ -224,6 +274,48 @@ export function obtenerEstadoVisual(
 }
 
 /**
+ * Obtiene un mapa con los IDs de MateriaEnPlan que son requisito (hacia atrás)
+ * hasta `maxNivel` saltos, junto con el estado más estricto requerido
+ * (APROBADA > REGULAR) en la vista seleccionada.
+ * - `maxNivel = 1` (por defecto): solo correlativas inmediatas.
+ */
+export function obtenerRequisitosHaciaAtras(
+  materiaEnPlanId: string,
+  plan: PlanEstudio,
+  tipoVista: TipoVista,
+  maxNivel = 1,
+): Map<string, EstadoRequerido> {
+  const mapa = new Map<string, EstadoRequerido>()
+  if (maxNivel <= 0) return mapa
+
+  const mepPorId = new Map(plan.materias.map((m) => [m.id, m]))
+  const cola: { id: string; nivel: number }[] = [{ id: materiaEnPlanId, nivel: 0 }]
+  const visitados = new Set<string>([materiaEnPlanId])
+
+  while (cola.length > 0) {
+    const actual = cola.shift()
+    if (!actual || actual.nivel >= maxNivel) continue
+
+    const mep = mepPorId.get(actual.id)
+    if (!mep) continue
+
+    for (const c of mep.correlativas) {
+      if (c.tipoVista !== tipoVista) continue
+      const previo = mapa.get(c.requisitoId)
+      if (!previo || c.estadoRequerido === 'APROBADA') {
+        mapa.set(c.requisitoId, c.estadoRequerido)
+      }
+      if (!visitados.has(c.requisitoId)) {
+        visitados.add(c.requisitoId)
+        cola.push({ id: c.requisitoId, nivel: actual.nivel + 1 })
+      }
+    }
+  }
+
+  return mapa
+}
+
+/**
  * Obtiene los IDs de MateriaEnPlan que son requisito directo (hacia atrás)
  * de la materia indicada en la vista seleccionada.
  */
@@ -232,14 +324,38 @@ export function obtenerCorrelativasHaciaAtras(
   plan: PlanEstudio,
   tipoVista: TipoVista,
 ): string[] {
-  const mep = plan.materias.find((m) => m.id === materiaEnPlanId)
-  if (!mep) return []
+  return [...obtenerRequisitosHaciaAtras(materiaEnPlanId, plan, tipoVista, 1).keys()]
+}
 
-  const ids = mep.correlativas
-    .filter((c) => c.tipoVista === tipoVista)
-    .map((c) => c.requisitoId)
+export interface GrupoAnio {
+  anio: number
+  cuat1: MateriaEnPlan[]
+  anuales: MateriaEnPlan[]
+  cuat2: MateriaEnPlan[]
+}
 
-  return [...new Set(ids)]
+/**
+ * Agrupa las materias de un plan por año, separando 1º cuatrimestre,
+ * anuales y 2º cuatrimestre, ordenados ascendentemente por año.
+ */
+export function agruparMateriasPorAnio(materias: MateriaEnPlan[]): GrupoAnio[] {
+  const mapa = new Map<number, GrupoAnio>()
+
+  for (const mep of materias) {
+    let grupo = mapa.get(mep.anio)
+    if (!grupo) {
+      grupo = { anio: mep.anio, cuat1: [], anuales: [], cuat2: [] }
+      mapa.set(mep.anio, grupo)
+    }
+
+    if (mep.regimen === 'ANUAL' || mep.cuatrimestre === null || mep.cuatrimestre === 1) {
+      grupo.cuat1.push(mep)
+    } else {
+      grupo.cuat2.push(mep)
+    }
+  }
+
+  return [...mapa.values()].sort((a, b) => a.anio - b.anio)
 }
 
 /**

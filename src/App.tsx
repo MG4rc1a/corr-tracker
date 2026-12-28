@@ -1,83 +1,146 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { GrafoView } from './components/GrafoView'
+import { Header } from './components/Header'
+import { MateriaCard } from './components/MateriaCard'
+import { PanelPersonalizacion } from './components/PanelPersonalizacion'
 import {
+  CARRERAS_DISPONIBLES,
+  CONFIG_PERSONALIZACION_DEFAULT,
+  type ConfigPersonalizacion,
+  type EstiloLayout,
+  type TemaColor,
+} from './components/uiTypes'
+import {
+  agruparMateriasPorAnio,
   aplicarEstadoConCorrelativas,
   ciclarEstadoNormal,
+  contarEstadosEnPlan,
   obtenerCorrelativasHaciaAdelante,
-  obtenerCorrelativasHaciaAtras,
   obtenerEstadoProgreso,
   obtenerEstadoVisual,
+  obtenerRequisitosHaciaAtras,
 } from './logic/correlatividades'
 import { cargarProgreso, guardarProgreso, limpiarProgreso } from './logic/storage'
 import type {
   CarreraJSON,
-  EstadoVisualMateria,
+  EstadoRequerido,
+  MateriaEnPlan,
   ProgresoEstudianteData,
   TipoVista,
 } from './types'
 
-const ESTILOS_ESTADO: Record<EstadoVisualMateria, string> = {
-  APROBADA: 'border-emerald-500 bg-emerald-50 text-emerald-950',
-  REGULAR: 'border-amber-500 bg-amber-50 text-amber-950',
-  CURSANDO: 'border-sky-500 bg-sky-50 text-sky-950',
-  HABILITADA: 'border-blue-400 bg-white text-slate-900',
-  BLOQUEADA: 'border-slate-300 bg-slate-100 text-slate-500',
-}
-
 export default function App() {
+  const [carreraId, setCarreraId] = useState<string>(CARRERAS_DISPONIBLES[0].id)
   const [data, setData] = useState<CarreraJSON | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [vista, setVista] = useState<TipoVista>('CURSAR')
-  const [progreso, setProgreso] = useState<ProgresoEstudianteData>(() => cargarProgreso())
+  const [estilo, setEstilo] = useState<EstiloLayout>('bento')
+  const [tema, setTema] = useState<TemaColor>('dark')
+  const [panelAbierto, setPanelAbierto] = useState(false)
+  const [config, setConfig] = useState<ConfigPersonalizacion>(
+    CONFIG_PERSONALIZACION_DEFAULT,
+  )
+  const [progreso, setProgreso] = useState<ProgresoEstudianteData>(() =>
+    cargarProgreso(),
+  )
   const [hoverId, setHoverId] = useState<string | null>(null)
 
   useEffect(() => {
-    fetch('/plan-ejemplo.json')
+    const opcion =
+      CARRERAS_DISPONIBLES.find((c) => c.id === carreraId) ?? CARRERAS_DISPONIBLES[0]
+    let cancelado = false
+
+    fetch(opcion.archivo)
       .then((res) => {
         if (!res.ok) {
           throw new Error(`No se pudo cargar el plan (HTTP ${res.status})`)
         }
         return res.json() as Promise<CarreraJSON>
       })
-      .then((json) => setData(json))
-      .catch((err: unknown) => {
-        setError(err instanceof Error ? err.message : 'Error desconocido al cargar el JSON')
+      .then((json) => {
+        if (!cancelado) setData(json)
       })
-  }, [])
+      .catch((err: unknown) => {
+        if (!cancelado) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'Error desconocido al cargar el JSON',
+          )
+        }
+      })
+
+    return () => {
+      cancelado = true
+    }
+  }, [carreraId])
 
   useEffect(() => {
     guardarProgreso(progreso)
   }, [progreso])
 
+  const planActivo = data
+    ? (data.planes.find((p) => p.activo) ?? data.planes[0])
+    : undefined
+
+  const planVisible = useMemo(() => {
+    if (!planActivo) return undefined
+    const materias = planActivo.materias.filter((mep) => {
+      if (mep.tipo === 'OPTATIVA' && !config.mostrarOptativas) return false
+      if (mep.tipo === 'ELECTIVA' && !config.mostrarElectivas) return false
+      return true
+    })
+    return { ...planActivo, materias }
+  }, [planActivo, config.mostrarOptativas, config.mostrarElectivas])
+
+  const materiasById = useMemo(
+    () => new Map(data?.materias.map((m) => [m.id, m]) ?? []),
+    [data],
+  )
+
+  const gruposAnio = useMemo(
+    () => (planVisible ? agruparMateriasPorAnio(planVisible.materias) : []),
+    [planVisible],
+  )
+
+  const dark = tema === 'dark'
+  const fondo = dark
+    ? 'bg-[#000000] text-[#ffffff]'
+    : 'bg-[#e5e5e5] text-[#14213d]'
+  const panel = dark
+    ? 'rounded-3xl border-[#14213d] bg-[#14213d]/45'
+    : 'rounded-3xl border-[#d4d4d4] bg-[#ffffff] shadow-sm'
+
   if (error) {
     return (
-      <main className="min-h-screen p-6">
-        <p className="font-medium text-red-600">Error: {error}</p>
+      <main className={`min-h-screen p-6 ${fondo}`}>
+        <p className="font-medium text-red-500">Error: {error}</p>
       </main>
     )
   }
 
-  if (!data) {
+  if (!data || !planActivo || !planVisible) {
     return (
-      <main className="min-h-screen p-6">
-        <p className="text-slate-600">Cargando plan de estudio...</p>
+      <main className={`min-h-screen p-6 ${fondo}`}>
+        <p className="opacity-70">Cargando plan de estudio...</p>
       </main>
     )
   }
 
-  const planActivo = data.planes.find((p) => p.activo) ?? data.planes[0]
-  const materiasById = new Map(data.materias.map((m) => [m.id, m]))
+  const requisitosHover = hoverId
+    ? obtenerRequisitosHaciaAtras(hoverId, planVisible, vista, config.nivelHover)
+    : new Map<string, EstadoRequerido>()
+  const desbloqueaHover = hoverId
+    ? new Set(obtenerCorrelativasHaciaAdelante(hoverId, planVisible, vista))
+    : new Set<string>()
 
-  const requisitosHover =
-    hoverId && planActivo
-      ? new Set(obtenerCorrelativasHaciaAtras(hoverId, planActivo, vista))
-      : new Set<string>()
-  const desbloqueaHover =
-    hoverId && planActivo
-      ? new Set(obtenerCorrelativasHaciaAdelante(hoverId, planActivo, vista))
-      : new Set<string>()
+  const { aprobadas, regulares } = contarEstadosEnPlan(planVisible, progreso)
+  const totalMaterias = planVisible.materias.length
+  const soloRegulares = regulares - aprobadas
+  const porcentajeAprobadas =
+    totalMaterias > 0 ? Math.round((aprobadas / totalMaterias) * 100) : 0
 
   const handleToggleEstado = (materiaEnPlanId: string, materiaId: string) => {
-    if (!planActivo) return
     setProgreso((prev) => {
       const actual = obtenerEstadoProgreso(prev, materiaId)
       const siguiente = ciclarEstadoNormal(actual)
@@ -90,95 +153,175 @@ export default function App() {
     setProgreso({})
   }
 
+  const renderCard = (mep: MateriaEnPlan) => (
+    <MateriaCard
+      key={mep.id}
+      mep={mep}
+      materia={materiasById.get(mep.materiaId)}
+      estadoVisual={obtenerEstadoVisual(mep, planActivo, progreso, vista)}
+      requisitoRequerido={requisitosHover.get(mep.id)}
+      esDesbloqueada={desbloqueaHover.has(mep.id)}
+      esHover={hoverId === mep.id}
+      estilo={estilo}
+      tema={tema}
+      coloresHover={config.colores}
+      onClick={() => handleToggleEstado(mep.id, mep.materiaId)}
+      onMouseEnter={() => setHoverId(mep.id)}
+      onMouseLeave={() => setHoverId(null)}
+    />
+  )
+
   return (
-    <main className="min-h-screen bg-slate-50 p-6 text-slate-900">
-      <header className="mb-6 flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <p className="text-sm font-medium text-slate-500">
-            {data.carrera.universidad} · {data.carrera.facultad}
-          </p>
-          <h1 className="text-2xl font-bold">
-            {data.carrera.nombre} ({data.carrera.sigla})
-          </h1>
-          {planActivo && (
-            <p className="text-sm text-slate-600">
-              Plan {planActivo.version} — Hacé clic en una materia para ciclar su estado
-            </p>
-          )}
-        </div>
+    <main className={`min-h-screen transition-colors duration-200 ${fondo}`}>
+      <div className="mx-auto max-w-7xl p-4 sm:p-6">
+        <Header
+          carrera={data.carrera}
+          plan={planActivo}
+          carreraSeleccionadaId={carreraId}
+          vista={vista}
+          estilo={estilo}
+          tema={tema}
+          onChangeCarrera={(id) => {
+            setError(null)
+            setHoverId(null)
+            setCarreraId(id)
+          }}
+          onChangeVista={setVista}
+          onChangeEstilo={setEstilo}
+          onToggleTema={() => setTema((t) => (t === 'dark' ? 'light' : 'dark'))}
+          onReiniciar={handleLimpiar}
+        />
 
-        <div className="flex items-center gap-2">
-          <div className="inline-flex rounded-lg border border-slate-300 bg-white p-1">
-            {(['CURSAR', 'FINAL'] as const).map((opcion) => (
-              <button
-                key={opcion}
-                type="button"
-                onClick={() => setVista(opcion)}
-                className={`rounded-md px-3 py-1 text-sm font-medium transition ${
-                  vista === opcion
-                    ? 'bg-slate-900 text-white'
-                    : 'text-slate-600 hover:bg-slate-100'
-                }`}
-              >
-                {opcion === 'CURSAR' ? 'Cursar' : 'Final'}
-              </button>
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={handleLimpiar}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-700 hover:bg-slate-100"
-          >
-            Reiniciar
-          </button>
-        </div>
-      </header>
-
-      {planActivo && (
-        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {planActivo.materias.map((mep) => {
-            const materia = materiasById.get(mep.materiaId)
-            const estadoVisual = obtenerEstadoVisual(mep, planActivo, progreso, vista)
-            const esRequisito = requisitosHover.has(mep.id)
-            const esDesbloqueada = desbloqueaHover.has(mep.id)
-
-            let anillo = ''
-            if (esRequisito) anillo = 'ring-2 ring-orange-400'
-            else if (esDesbloqueada) anillo = 'ring-2 ring-violet-500'
-
-            return (
-              <li key={mep.id}>
-                <button
-                  type="button"
-                  onClick={() => handleToggleEstado(mep.id, mep.materiaId)}
-                  onMouseEnter={() => setHoverId(mep.id)}
-                  onMouseLeave={() => setHoverId(null)}
-                  className={`w-full rounded-lg border-2 p-4 text-left shadow-sm transition ${ESTILOS_ESTADO[estadoVisual]} ${anillo}`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-xs font-semibold opacity-75">
-                      {materia?.codigo ?? mep.materiaId} · Año {mep.anio}
-                      {mep.cuatrimestre ? ` - ${mep.cuatrimestre}º Cuat.` : ' - Anual'}
-                    </span>
-                    <span className="rounded bg-black/10 px-1.5 py-0.5 text-[11px] font-semibold">
-                      {estadoVisual}
-                    </span>
+        <div className="min-w-0">
+          {estilo === 'bento' && (
+              <>
+                <section className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  <div className={`border p-4 ${panel} sm:col-span-2`}>
+                    <p className="text-xs font-medium uppercase tracking-wider opacity-60">
+                      Progreso general
+                    </p>
+                    <div className="mt-2 flex items-end justify-between">
+                      <p className="text-3xl font-bold">{porcentajeAprobadas}%</p>
+                      <p className="text-xs opacity-65">
+                        {aprobadas} de {totalMaterias} aprobadas
+                      </p>
+                    </div>
+                    <div
+                      className={`mt-3 h-2 w-full overflow-hidden rounded-full ${
+                        dark ? 'bg-[#000000]/50' : 'bg-[#e5e5e5]'
+                      }`}
+                    >
+                      <div
+                        className="h-full rounded-full bg-[#fca311] transition-all duration-300"
+                        style={{ width: `${porcentajeAprobadas}%` }}
+                      />
+                    </div>
                   </div>
-                  <p className="mt-1 font-medium">
-                    {materia?.nombreCorto ?? materia?.nombre ?? mep.materiaId}
-                  </p>
-                  <p className="mt-1 text-xs opacity-75">
-                    {mep.tipo}
-                    {esRequisito && ' · Requisito'}
-                    {esDesbloqueada && ' · Desbloqueada'}
-                  </p>
-                </button>
-              </li>
-            )
-          })}
-        </ul>
-      )}
+
+                  <div className={`border p-4 ${panel}`}>
+                    <p className="text-xs font-medium uppercase tracking-wider opacity-60">
+                      Aprobadas
+                    </p>
+                    <p className="mt-2 text-3xl font-bold text-emerald-500">{aprobadas}</p>
+                    <p className="mt-1 text-xs opacity-65">Final rendido</p>
+                  </div>
+
+                  <div className={`border p-4 ${panel}`}>
+                    <p className="text-xs font-medium uppercase tracking-wider opacity-60">
+                      Regulares
+                    </p>
+                    <p className="mt-2 text-3xl font-bold text-amber-500">{soloRegulares}</p>
+                    <p className="mt-1 text-xs opacity-65">Listas para final</p>
+                  </div>
+                </section>
+
+                <div className="flex flex-col gap-3">
+                  {gruposAnio.map((grupo) => (
+                    <section key={grupo.anio} className={`border p-3.5 ${panel}`}>
+                      <div className="mb-2.5 flex items-center justify-between">
+                        <h2 className="text-sm font-semibold tracking-tight">
+                          {grupo.anio}º Año
+                        </h2>
+                        <span className="font-mono text-xs opacity-55">
+                          {grupo.anuales.length + grupo.cuat1.length + grupo.cuat2.length}{' '}
+                          materia(s)
+                        </span>
+                      </div>
+
+                      {grupo.anuales.length > 0 && (
+                        <div className="mb-2.5">
+                          <p className="mb-1 text-[10px] font-medium uppercase tracking-wider opacity-50">
+                            Régimen Anual
+                          </p>
+                          <div className="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                            {grupo.anuales.map(renderCard)}
+                          </div>
+                        </div>
+                      )}
+
+                      {(grupo.cuat1.length > 0 || grupo.cuat2.length > 0) && (
+                        <div className="grid gap-3 md:grid-cols-2">
+                          <div>
+                            <p className="mb-1 text-[10px] font-medium uppercase tracking-wider opacity-50">
+                              1º Cuatrimestre
+                            </p>
+                            {grupo.cuat1.length > 0 ? (
+                              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                                {grupo.cuat1.map(renderCard)}
+                              </div>
+                            ) : (
+                              <p className="rounded-lg border border-dashed border-current/15 p-2.5 text-xs opacity-45">
+                                Sin materias en este cuatrimestre
+                              </p>
+                            )}
+                          </div>
+
+                          <div>
+                            <p className="mb-1 text-[10px] font-medium uppercase tracking-wider opacity-50">
+                              2º Cuatrimestre
+                            </p>
+                            {grupo.cuat2.length > 0 ? (
+                              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                                {grupo.cuat2.map(renderCard)}
+                              </div>
+                            ) : (
+                              <p className="rounded-lg border border-dashed border-current/15 p-2.5 text-xs opacity-45">
+                                Sin materias en este cuatrimestre
+                              </p>
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </section>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {estilo === 'grafo' && (
+              <GrafoView
+                plan={planVisible}
+                materiasById={materiasById}
+                progreso={progreso}
+                vista={vista}
+                tema={tema}
+                config={config}
+                hoverId={hoverId}
+                onHoverChange={setHoverId}
+                onToggleEstado={handleToggleEstado}
+              />
+            )}
+        </div>
+
+        <PanelPersonalizacion
+          abierto={panelAbierto}
+          config={config}
+          estilo={estilo}
+          tema={tema}
+          onToggleAbierto={() => setPanelAbierto((v) => !v)}
+          onChangeConfig={setConfig}
+        />
+      </div>
     </main>
   )
 }

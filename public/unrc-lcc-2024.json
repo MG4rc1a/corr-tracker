@@ -1,0 +1,656 @@
+{
+  "carrera": {
+    "id": "unrc:lcc",
+    "nombre": "Licenciatura en Ciencias de la Computación",
+    "sigla": "LCC",
+    "universidad": "Universidad Nacional de Río Cuarto",
+    "facultad": "Facultad de Cs. Exactas, Fco. Qcas. y Nat."
+  },
+  "materias": [
+    { "id": "unrc:3375", "codigo": "3375", "nombre": "Introducción a los Algoritmos", "nombreCorto": "Intro. Algoritmos" },
+    { "id": "unrc:3376", "codigo": "3376", "nombre": "Introducción a la Matemática", "nombreCorto": "Intro. Matemática" },
+    { "id": "unrc:3377", "codigo": "3377", "nombre": "Lógica y Resolución de Problemas", "nombreCorto": "Lógica y Res. Prob." },
+    { "id": "unrc:3378", "codigo": "3378", "nombre": "Algoritmos y Estructuras de Datos I", "nombreCorto": "Algoritmos I" },
+    { "id": "unrc:3379", "codigo": "3379", "nombre": "Matemática Discreta", "nombreCorto": "Mat. Discreta" },
+    { "id": "unrc:3380", "codigo": "3380", "nombre": "Algoritmos y Estructuras de Datos II", "nombreCorto": "Algoritmos II" },
+    { "id": "unrc:3381", "codigo": "3381", "nombre": "Organización de Computadoras", "nombreCorto": "Org. Computadoras" },
+    { "id": "unrc:3382", "codigo": "3382", "nombre": "Computación y Sociedad", "nombreCorto": "Comp. y Sociedad" },
+    { "id": "unrc:3402", "codigo": "3402", "nombre": "Inglés I" },
+    { "id": "unrc:3383", "codigo": "3383", "nombre": "Análisis y Diseño de Algoritmos I", "nombreCorto": "Análisis Algoritmos I" },
+    { "id": "unrc:3384", "codigo": "3384", "nombre": "Bases de Datos" },
+    { "id": "unrc:3385", "codigo": "3385", "nombre": "Ingeniería de Software I", "nombreCorto": "Ing. Software I" },
+    { "id": "unrc:3403", "codigo": "3403", "nombre": "Inglés II" },
+    { "id": "unrc:3386", "codigo": "3386", "nombre": "Paradigmas y Lenguajes de Programación", "nombreCorto": "Paradigmas" },
+    { "id": "unrc:3387", "codigo": "3387", "nombre": "Ingeniería de Software II", "nombreCorto": "Ing. Software II" },
+    { "id": "unrc:3388", "codigo": "3388", "nombre": "Sistemas Operativos y Redes", "nombreCorto": "SO y Redes" },
+    { "id": "unrc:3389", "codigo": "3389", "nombre": "Seminario de Redacción Informativa", "nombreCorto": "Redacción Info." },
+    { "id": "unrc:3390", "codigo": "3390", "nombre": "Sistemas Distribuidos", "nombreCorto": "Sist. Distribuidos" },
+    { "id": "unrc:3391", "codigo": "3391", "nombre": "Lógica para Ciencias de la Computación", "nombreCorto": "Lógica p/ Cs. Comp." },
+    { "id": "unrc:3392", "codigo": "3392", "nombre": "Análisis Matemático", "nombreCorto": "Análisis Mat." },
+    { "id": "unrc:3393", "codigo": "3393", "nombre": "Metodología de la Investigación", "nombreCorto": "Met. Investigación" },
+    { "id": "unrc:3394", "codigo": "3394", "nombre": "Probabilidad y Estadística", "nombreCorto": "Prob. y Estadística" },
+    { "id": "unrc:3395", "codigo": "3395", "nombre": "Análisis y Diseño de Algoritmos II", "nombreCorto": "Análisis Algoritmos II" },
+    { "id": "unrc:3396", "codigo": "3396", "nombre": "Teoría de la Computación I", "nombreCorto": "Teoría Comp. I" },
+    { "id": "unrc:3397", "codigo": "3397", "nombre": "Simulación y Métodos Numéricos", "nombreCorto": "Simulación" },
+    { "id": "unrc:3398", "codigo": "3398", "nombre": "Inteligencia Artificial", "nombreCorto": "IA" },
+    { "id": "unrc:3399", "codigo": "3399", "nombre": "Teoría de la Computación II", "nombreCorto": "Teoría Comp. II" },
+    { "id": "unrc:3400", "codigo": "3400", "nombre": "Compiladores e Intérpretes", "nombreCorto": "Compiladores" },
+    { "id": "unrc:1944", "codigo": "1944", "nombre": "Cálculo Numérico", "nombreCorto": "Cálculo Num." },
+    { "id": "unrc:1999", "codigo": "1999", "nombre": "Semántica de Lenguajes de Programación", "nombreCorto": "Semántica" },
+    { "id": "unrc:3124", "codigo": "3124", "nombre": "Diseño de Software Orientado a Objetos", "nombreCorto": "Diseño OO" },
+    { "id": "unrc:3305", "codigo": "3305", "nombre": "Geometría y Álgebra Lineal", "nombreCorto": "Geom. y Álgebra" },
+    { "id": "unrc:3308", "codigo": "3308", "nombre": "Validación y Verificación de Software", "nombreCorto": "Val. y Verif." },
+    { "id": "unrc:3335", "codigo": "3335", "nombre": "Bases de Datos II", "nombreCorto": "BD II" },
+    { "id": "unrc:3345", "codigo": "3345", "nombre": "Computación Gráfica", "nombreCorto": "Comp. Gráfica" },
+    { "id": "unrc:3347", "codigo": "3347", "nombre": "Testing de Software", "nombreCorto": "Testing" },
+    { "id": "unrc:3348", "codigo": "3348", "nombre": "Introducción a la Transformación de Modelos de Software usando QVT", "nombreCorto": "Transf. Modelos QVT" },
+    { "id": "unrc:3367", "codigo": "3367", "nombre": "Concurrencia" },
+    { "id": "unrc:3327", "codigo": "3327", "nombre": "Geometría" },
+    { "id": "unrc:1947", "codigo": "1947", "nombre": "Álgebra" },
+    { "id": "unrc:1984", "codigo": "1984", "nombre": "Cálculo II" },
+    { "id": "unrc:3415", "codigo": "3415", "nombre": "Taller de Sistemas Operativos", "nombreCorto": "Taller SO" },
+    { "id": "unrc:3401", "codigo": "3401", "nombre": "Trabajo Final" },
+    { "id": "unrc:3343", "codigo": "3343", "nombre": "Análisis Estático de Programas", "nombreCorto": "Análisis Estático" },
+    { "id": "unrc:3371", "codigo": "3371", "nombre": "Gestión y Tecnologías de Procesos de Negocios", "nombreCorto": "Procesos Negocios" },
+    { "id": "unrc:3414", "codigo": "3414", "nombre": "Seminario de Ciencias de la Computación", "nombreCorto": "Seminario CC" },
+    { "id": "unrc:3404", "codigo": "3404", "nombre": "Reparación Automática de Software", "nombreCorto": "Reparación Auto." }
+  ],
+  "planes": [
+    {
+      "id": "unrc:lcc:2024",
+      "carreraId": "unrc:lcc",
+      "version": "2024 (v1)",
+      "anioVigencia": 2024,
+      "activo": true,
+      "materias": [
+        { "id": "mep:unrc:3375", "materiaId": "unrc:3375", "anio": 1, "cuatrimestre": 1, "regimen": "CUATRIMESTRAL", "tipo": "OBLIGATORIA", "correlativas": [] },
+        { "id": "mep:unrc:3376", "materiaId": "unrc:3376", "anio": 1, "cuatrimestre": 1, "regimen": "CUATRIMESTRAL", "tipo": "OBLIGATORIA", "correlativas": [] },
+        { "id": "mep:unrc:3377", "materiaId": "unrc:3377", "anio": 1, "cuatrimestre": 1, "regimen": "CUATRIMESTRAL", "tipo": "OBLIGATORIA", "correlativas": [] },
+
+        {
+          "id": "mep:unrc:3378",
+          "materiaId": "unrc:3378",
+          "anio": 1,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3379",
+          "materiaId": "unrc:3379",
+          "anio": 1,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3376", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3376", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3380",
+          "materiaId": "unrc:3380",
+          "anio": 2,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3377", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3381",
+          "materiaId": "unrc:3381",
+          "anio": 2,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3376", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3376", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3377", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3382",
+          "materiaId": "unrc:3382",
+          "anio": 2,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        { "id": "mep:unrc:3402", "materiaId": "unrc:3402", "anio": 2, "cuatrimestre": 1, "regimen": "CUATRIMESTRAL", "tipo": "IDIOMA", "correlativas": [] },
+
+        {
+          "id": "mep:unrc:3383",
+          "materiaId": "unrc:3383",
+          "anio": 2,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3384",
+          "materiaId": "unrc:3384",
+          "anio": 2,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3385",
+          "materiaId": "unrc:3385",
+          "anio": 2,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3403",
+          "materiaId": "unrc:3403",
+          "anio": 2,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "IDIOMA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3402", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3402", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3386",
+          "materiaId": "unrc:3386",
+          "anio": 3,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3381", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3381", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3387",
+          "materiaId": "unrc:3387",
+          "anio": 3,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3382", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3382", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3388",
+          "materiaId": "unrc:3388",
+          "anio": 3,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3381", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3375", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3381", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3389",
+          "materiaId": "unrc:3389",
+          "anio": 3,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3382", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3382", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3390",
+          "materiaId": "unrc:3390",
+          "anio": 3,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3388", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3388", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3391",
+          "materiaId": "unrc:3391",
+          "anio": 3,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3392",
+          "materiaId": "unrc:3392",
+          "anio": 3,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3378", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3393",
+          "materiaId": "unrc:3393",
+          "anio": 4,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3394",
+          "materiaId": "unrc:3394",
+          "anio": 4,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3395",
+          "materiaId": "unrc:3395",
+          "anio": 4,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3390", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3390", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3396",
+          "materiaId": "unrc:3396",
+          "anio": 4,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3397",
+          "materiaId": "unrc:3397",
+          "anio": 4,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3394", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3394", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3398",
+          "materiaId": "unrc:3398",
+          "anio": 4,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3395", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3380", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3395", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3399",
+          "materiaId": "unrc:3399",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3396", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3396", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3400",
+          "materiaId": "unrc:3400",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OBLIGATORIA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3386", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3396", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3386", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3396", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:1944",
+          "materiaId": "unrc:1944",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:1999",
+          "materiaId": "unrc:1999",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3396", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3396", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3124",
+          "materiaId": "unrc:3124",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3305",
+          "materiaId": "unrc:3305",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3308",
+          "materiaId": "unrc:3308",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3335",
+          "materiaId": "unrc:3335",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3345",
+          "materiaId": "unrc:3345",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3347",
+          "materiaId": "unrc:3347",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3348",
+          "materiaId": "unrc:3348",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "CURSAR", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3367",
+          "materiaId": "unrc:3367",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3390", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3390", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3391", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3327",
+          "materiaId": "unrc:3327",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:1947",
+          "materiaId": "unrc:1947",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3379", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:1984",
+          "materiaId": "unrc:1984",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3392", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3415",
+          "materiaId": "unrc:3415",
+          "anio": 5,
+          "cuatrimestre": 1,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3390", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3390", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+
+        {
+          "id": "mep:unrc:3401",
+          "materiaId": "unrc:3401",
+          "anio": 5,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "TESIS",
+          "correlativas": [],
+          "reglasEspeciales": [
+            { "descripcion": "Requiere 2666 hs. aprobadas para cursar.", "tipoVista": "CURSAR" },
+            { "descripcion": "Requiere 3108 hs. aprobadas para rendir final.", "tipoVista": "FINAL" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3343",
+          "materiaId": "unrc:3343",
+          "anio": 5,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3400", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3400", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3371",
+          "materiaId": "unrc:3371",
+          "anio": 5,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3384", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3387", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3414",
+          "materiaId": "unrc:3414",
+          "anio": 5,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        },
+        {
+          "id": "mep:unrc:3404",
+          "materiaId": "unrc:3404",
+          "anio": 5,
+          "cuatrimestre": 2,
+          "regimen": "CUATRIMESTRAL",
+          "tipo": "OPTATIVA",
+          "correlativas": [
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "CURSAR", "estadoRequerido": "REGULAR" },
+            { "requisitoId": "mep:unrc:3383", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" },
+            { "requisitoId": "mep:unrc:3385", "tipoVista": "FINAL", "estadoRequerido": "APROBADA" }
+          ]
+        }
+      ]
+    }
+  ]
+}
