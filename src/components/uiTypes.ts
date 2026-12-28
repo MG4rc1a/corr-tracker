@@ -12,9 +12,15 @@ export interface OpcionCarrera {
   archivo: string
 }
 
+const BASE = import.meta.env.BASE_URL
+
 export const CARRERAS_DISPONIBLES: OpcionCarrera[] = [
-  { id: 'unrc-lcc-2024', label: 'UNRC · LCC (2024)', archivo: '/unrc-lcc-2024.json' },
-  { id: 'unrc-ac-2024', label: 'UNRC · Analista en Computación (2024)', archivo: '/unrc-ac-2024.json' },
+  { id: 'unrc-lcc-2024', label: 'UNRC · LCC (2024)', archivo: `${BASE}unrc-lcc-2024.json` },
+  {
+    id: 'unrc-ac-2024',
+    label: 'UNRC · Analista en Computación (2024)',
+    archivo: `${BASE}unrc-ac-2024.json`,
+  },
 ]
 
 export interface ConfigColoresHover {
