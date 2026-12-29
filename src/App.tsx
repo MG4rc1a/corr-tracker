@@ -141,6 +141,17 @@ export default function App() {
     totalMaterias > 0 ? Math.round((aprobadas / totalMaterias) * 100) : 0
 
   const handleToggleEstado = (materiaEnPlanId: string, materiaId: string) => {
+    const esTactil =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: none), (pointer: coarse)').matches
+
+    // En dispositivos táctiles: primer toque selecciona (simula hover),
+    // segundo toque sobre la misma materia cambia su estado.
+    if (esTactil && hoverId !== materiaEnPlanId) {
+      setHoverId(materiaEnPlanId)
+      return
+    }
+
     setProgreso((prev) => {
       const actual = obtenerEstadoProgreso(prev, materiaId)
       const siguiente = ciclarEstadoNormal(actual)
@@ -195,19 +206,19 @@ export default function App() {
         <div className="min-w-0">
           {estilo === 'bento' && (
               <>
-                <section className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className={`border p-4 ${panel} sm:col-span-2`}>
-                    <p className="text-xs font-medium uppercase tracking-wider opacity-60">
+                <section className="mb-4 grid grid-cols-2 gap-2 sm:mb-6 sm:gap-3 lg:grid-cols-4">
+                  <div className={`border p-3 sm:p-4 ${panel} col-span-2`}>
+                    <p className="text-[10px] font-medium uppercase tracking-wider opacity-60 sm:text-xs">
                       Progreso general
                     </p>
-                    <div className="mt-2 flex items-end justify-between">
-                      <p className="text-3xl font-bold">{porcentajeAprobadas}%</p>
-                      <p className="text-xs opacity-65">
+                    <div className="mt-1 flex items-end justify-between sm:mt-2">
+                      <p className="text-2xl font-bold sm:text-3xl">{porcentajeAprobadas}%</p>
+                      <p className="text-[11px] opacity-65 sm:text-xs">
                         {aprobadas} de {totalMaterias} aprobadas
                       </p>
                     </div>
                     <div
-                      className={`mt-3 h-2 w-full overflow-hidden rounded-full ${
+                      className={`mt-2 h-1.5 w-full overflow-hidden rounded-full sm:mt-3 sm:h-2 ${
                         dark ? 'bg-[#000000]/50' : 'bg-[#e5e5e5]'
                       }`}
                     >
@@ -218,20 +229,28 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className={`border p-4 ${panel}`}>
-                    <p className="text-xs font-medium uppercase tracking-wider opacity-60">
+                  <div className={`border p-3 sm:p-4 ${panel}`}>
+                    <p className="text-[10px] font-medium uppercase tracking-wider opacity-60 sm:text-xs">
                       Aprobadas
                     </p>
-                    <p className="mt-2 text-3xl font-bold text-emerald-500">{aprobadas}</p>
-                    <p className="mt-1 text-xs opacity-65">Final rendido</p>
+                    <p className="mt-1 text-2xl font-bold text-emerald-500 sm:mt-2 sm:text-3xl">
+                      {aprobadas}
+                    </p>
+                    <p className="mt-0.5 text-[10px] opacity-65 sm:mt-1 sm:text-xs">
+                      Final rendido
+                    </p>
                   </div>
 
-                  <div className={`border p-4 ${panel}`}>
-                    <p className="text-xs font-medium uppercase tracking-wider opacity-60">
+                  <div className={`border p-3 sm:p-4 ${panel}`}>
+                    <p className="text-[10px] font-medium uppercase tracking-wider opacity-60 sm:text-xs">
                       Regulares
                     </p>
-                    <p className="mt-2 text-3xl font-bold text-amber-500">{soloRegulares}</p>
-                    <p className="mt-1 text-xs opacity-65">Listas para final</p>
+                    <p className="mt-1 text-2xl font-bold text-amber-500 sm:mt-2 sm:text-3xl">
+                      {soloRegulares}
+                    </p>
+                    <p className="mt-0.5 text-[10px] opacity-65 sm:mt-1 sm:text-xs">
+                      Listas para final
+                    </p>
                   </div>
                 </section>
 
@@ -266,7 +285,7 @@ export default function App() {
                               1º Cuatrimestre
                             </p>
                             {grupo.cuat1.length > 0 ? (
-                              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                              <div className="grid grid-cols-[repeat(auto-fill,minmax(135px,1fr))] gap-2">
                                 {grupo.cuat1.map(renderCard)}
                               </div>
                             ) : (
@@ -281,7 +300,7 @@ export default function App() {
                               2º Cuatrimestre
                             </p>
                             {grupo.cuat2.length > 0 ? (
-                              <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+                              <div className="grid grid-cols-[repeat(auto-fill,minmax(135px,1fr))] gap-2">
                                 {grupo.cuat2.map(renderCard)}
                               </div>
                             ) : (
