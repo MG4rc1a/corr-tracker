@@ -175,7 +175,8 @@ export function MateriaCard({
         : 'ring-1 ring-[#14213d]/40'
       : ''
 
-  const radio = estilo === 'bento' ? 'rounded-xl p-3' : 'rounded-lg p-2.5'
+  const radio =
+    estilo === 'bento' ? 'rounded-xl p-2 sm:p-3' : 'rounded-lg p-2 sm:p-2.5'
   const esAnual = mep.regimen === 'ANUAL'
   const nombre = materia?.nombreCorto ?? materia?.nombre ?? mep.materiaId
   const codigo = materia?.codigo ?? mep.materiaId
@@ -203,20 +204,25 @@ export function MateriaCard({
       )}
 
       <div className="flex w-full items-center justify-between gap-1.5">
-        <span className="font-mono text-[11px] font-medium opacity-75">{codigo}</span>
+        <span className="font-mono text-[10px] font-medium opacity-75 sm:text-[11px]">
+          {codigo}
+        </span>
         <span
+          title={ETIQUETA_ESTADO[estadoVisual]}
           className={`inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-medium ${badge}`}
         >
           {renderIconoEstado(estadoVisual)}
-          {ETIQUETA_ESTADO[estadoVisual]}
+          <span className="hidden sm:inline">{ETIQUETA_ESTADO[estadoVisual]}</span>
         </span>
       </div>
 
-      <p className="mt-1.5 text-xs font-semibold leading-snug">{nombre}</p>
+      <p className="mt-1 text-[11px] font-semibold leading-snug sm:mt-1.5 sm:text-xs">
+        {nombre}
+      </p>
 
-      <div className="mt-1.5 flex items-center gap-1.5 text-[10px] opacity-75">
+      <div className="mt-1 flex items-center gap-1.5 text-[9px] opacity-75 sm:mt-1.5 sm:text-[10px]">
         {esAnual && (
-          <span className="inline-flex items-center gap-1 rounded px-1 py-0.5 font-medium ring-1 ring-current/20">
+          <span className="inline-flex items-center gap-0.5 rounded px-1 py-0.5 font-medium ring-1 ring-current/20">
             <CalendarRange className="h-2.5 w-2.5" />
             Anual
           </span>

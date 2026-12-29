@@ -307,7 +307,7 @@ export function GrafoView({
             if (el) nodeRefs.current.set(mep.id, el)
             else nodeRefs.current.delete(mep.id)
           }}
-          className={`relative w-[132px] transition-opacity duration-150 ${opacidadCls}`}
+          className={`relative w-fit min-w-[92px] max-w-[138px] transition-opacity duration-150 ${opacidadCls}`}
         >
           <button
             type="button"
@@ -339,7 +339,7 @@ export function GrafoView({
           if (el) nodeRefs.current.set(mep.id, el)
           else nodeRefs.current.delete(mep.id)
         }}
-        className={`relative w-[185px] transition-opacity duration-150 ${opacidadCls}`}
+        className={`relative w-fit min-w-[110px] max-w-[185px] transition-opacity duration-150 ${opacidadCls}`}
       >
         <MateriaCard
           mep={mep}
@@ -549,7 +549,9 @@ export function GrafoView({
                       1º Cuatrimestre
                     </span>
                   )}
-                  <div className={`flex flex-wrap justify-center ${compacto ? 'gap-2.5' : 'gap-5'}`}>
+                  <div
+                    className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
+                  >
                     {bloque.cuat1.map(renderNodo)}
                   </div>
                 </div>
@@ -562,7 +564,9 @@ export function GrafoView({
                       Anual
                     </span>
                   )}
-                  <div className={`flex flex-wrap justify-center ${compacto ? 'gap-2.5' : 'gap-5'}`}>
+                  <div
+                    className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
+                  >
                     {bloque.anuales.map(renderNodo)}
                   </div>
                 </div>
@@ -575,7 +579,9 @@ export function GrafoView({
                       2º Cuatrimestre
                     </span>
                   )}
-                  <div className={`flex flex-wrap justify-center ${compacto ? 'gap-2.5' : 'gap-5'}`}>
+                  <div
+                    className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
+                  >
                     {bloque.cuat2.map(renderNodo)}
                   </div>
                 </div>
