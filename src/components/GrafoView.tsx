@@ -187,8 +187,15 @@ export function GrafoView({
       }
       const endY = to.top
 
-      const dy = Math.max(24, Math.abs(endY - startY) * 0.45)
-      const d = `M ${startX} ${startY} C ${startX} ${startY + dy}, ${endX} ${endY - dy}, ${endX} ${endY}`
+      // Curva suave cuyo vector tangente al llegar sigue la dirección real de la arista
+      // para que la punta de la flecha quede alineada con el cuerpo y no torcida verticalmente.
+      const dx = endX - startX
+      const dyTotal = endY - startY
+      const c1x = startX + dx * 0.18
+      const c1y = startY + dyTotal * 0.45
+      const c2x = endX - dx * 0.18
+      const c2y = endY - dyTotal * 0.45
+      const d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
 
       let tipo: Arista['tipo'] = 'normal'
       if (hoverId) {
@@ -411,44 +418,44 @@ export function GrafoView({
             <marker
               id="arrow-requisito-aprobada-ok"
               viewBox="0 0 10 10"
-              refX="8"
+              refX="9"
               refY="5"
               markerWidth="6"
               markerHeight="6"
-              orient="auto-start-reverse"
+              orient="auto"
             >
               {renderMarkerPath(colorRequisitoOk)}
             </marker>
             <marker
               id="arrow-requisito-falta-aprobada"
               viewBox="0 0 10 10"
-              refX="8"
+              refX="9"
               refY="5"
               markerWidth="6"
               markerHeight="6"
-              orient="auto-start-reverse"
+              orient="auto"
             >
               {renderMarkerPath(colorRequisitoAprobada)}
             </marker>
             <marker
               id="arrow-requisito-falta-regular"
               viewBox="0 0 10 10"
-              refX="8"
+              refX="9"
               refY="5"
               markerWidth="6"
               markerHeight="6"
-              orient="auto-start-reverse"
+              orient="auto"
             >
               {renderMarkerPath(colorRequisitoRegular)}
             </marker>
             <marker
               id="arrow-desbloqueada"
               viewBox="0 0 10 10"
-              refX="8"
+              refX="9"
               refY="5"
               markerWidth="6"
               markerHeight="6"
-              orient="auto-start-reverse"
+              orient="auto"
             >
               {renderMarkerPath(colorDesbloqueada)}
             </marker>
@@ -458,11 +465,11 @@ export function GrafoView({
                   key={estado}
                   id={`arrow-estado-${estado}`}
                   viewBox="0 0 10 10"
-                  refX="8"
+                  refX="9"
                   refY="5"
                   markerWidth="6"
                   markerHeight="6"
-                  orient="auto-start-reverse"
+                  orient="auto"
                 >
                   {renderMarkerPath(colorPorEstado[estado])}
                 </marker>
