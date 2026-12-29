@@ -141,6 +141,17 @@ export default function App() {
     totalMaterias > 0 ? Math.round((aprobadas / totalMaterias) * 100) : 0
 
   const handleToggleEstado = (materiaEnPlanId: string, materiaId: string) => {
+    const esTactil =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(hover: none), (pointer: coarse)').matches
+
+    // En dispositivos táctiles: primer toque selecciona (simula hover),
+    // segundo toque sobre la misma materia cambia su estado.
+    if (esTactil && hoverId !== materiaEnPlanId) {
+      setHoverId(materiaEnPlanId)
+      return
+    }
+
     setProgreso((prev) => {
       const actual = obtenerEstadoProgreso(prev, materiaId)
       const siguiente = ciclarEstadoNormal(actual)
