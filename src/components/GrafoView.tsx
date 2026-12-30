@@ -203,15 +203,31 @@ export function GrafoView({
           const usable = Math.max(0, to.bottom - to.top - pad * 2)
           endY = to.top + pad + (usable * (slot.idx + 0.5)) / slot.total
         }
-        const dx = endX - startX
-        const dy = endY - startY
-        const c1x = startX + dx * 0.45
-        const c1y = startY + dy * 0.18
-        const c2x = endX - dx * 0.45
-        const c2y = endY - dy * 0.18
-        d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
+        const mismaColumna = to.left < from.right - 8
+        if (mismaColumna) {
+          // Curva en forma de S abierta cuya tangente final acompaña la pendiente del cuerpo
+          const padX = 48
+          const rightX = Math.max(from.right, to.right) + padX
+          const leftX = Math.min(from.left, to.left) - padX
+          const midY = (startY + endY) / 2
+          const midX = (startX + endX) / 2
+          const rightY = startY + (midY - startY) * 0.22
+          const leftY = endY - (endY - midY) * 0.22
+          d = `M ${startX} ${startY} C ${rightX} ${rightY}, ${rightX} ${midY}, ${midX} ${midY} C ${leftX} ${midY}, ${leftX} ${leftY}, ${endX} ${endY}`
+        } else {
+          // Curva abierta entre columnas con ángulo de entrada acotado a ±45° de la horizontal
+          const dx = endX - startX
+          const dy = endY - startY
+          const lead = Math.max(40, Math.abs(dx) * 0.55)
+          const clampedVy = Math.max(-lead, Math.min(lead, dy * 0.35))
+          const c1x = startX + lead
+          const c1y = startY + clampedVy
+          const c2x = endX - lead
+          const c2y = endY - clampedVy
+          d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
+        }
       } else {
-        // Flujo vertical: desde borde inferior-centro hacia borde superior
+        // Flujo vertical: curva abierta con ángulo de entrada acotado a ±45° de la vertical
         const startX = from.cx
         const startY = from.bottom
         let endX = to.cx
@@ -222,11 +238,13 @@ export function GrafoView({
         }
         const endY = to.top
         const dx = endX - startX
-        const dyTotal = endY - startY
-        const c1x = startX + dx * 0.18
-        const c1y = startY + dyTotal * 0.45
-        const c2x = endX - dx * 0.18
-        const c2y = endY - dyTotal * 0.45
+        const dy = endY - startY
+        const lead = Math.max(40, Math.abs(dy) * 0.55)
+        const clampedVx = Math.max(-lead, Math.min(lead, dx * 0.35))
+        const c1x = startX + clampedVx
+        const c1y = startY + lead
+        const c2x = endX - clampedVx
+        const c2y = endY - lead
         d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
       }
 
