@@ -79,6 +79,10 @@ export default function App() {
     guardarProgreso(progreso)
   }, [progreso])
 
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+  }, [tema])
+
   const planActivo = data
     ? (data.planes.find((p) => p.activo) ?? data.planes[0])
     : undefined
@@ -184,7 +188,11 @@ export default function App() {
 
   return (
     <main className={`min-h-screen transition-colors duration-200 ${fondo}`}>
-      <div className="mx-auto max-w-7xl p-4 sm:p-6">
+      <div
+        className={`mx-auto p-4 sm:p-6 ${
+          estilo === 'grafo-horizontal' ? 'w-full lg:max-w-[78vw]' : 'max-w-7xl'
+        }`}
+      >
         <Header
           carrera={data.carrera}
           plan={planActivo}
@@ -317,19 +325,20 @@ export default function App() {
               </>
             )}
 
-            {estilo === 'grafo' && (
-              <GrafoView
-                plan={planVisible}
-                materiasById={materiasById}
-                progreso={progreso}
-                vista={vista}
-                tema={tema}
-                config={config}
-                hoverId={hoverId}
-                onHoverChange={setHoverId}
-                onToggleEstado={handleToggleEstado}
-              />
-            )}
+        {(estilo === 'grafo' || estilo === 'grafo-horizontal') && (
+          <GrafoView
+            plan={planVisible}
+            materiasById={materiasById}
+            progreso={progreso}
+            vista={vista}
+            tema={tema}
+            config={config}
+            orientacion={estilo === 'grafo-horizontal' ? 'horizontal' : 'vertical'}
+            hoverId={hoverId}
+            onHoverChange={setHoverId}
+            onToggleEstado={handleToggleEstado}
+          />
+        )}
         </div>
 
         <PanelPersonalizacion
