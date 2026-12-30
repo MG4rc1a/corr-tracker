@@ -465,7 +465,7 @@ export function GrafoView({
         ref={containerRef}
         className={`relative overflow-x-auto rounded-2xl border ${panelCls} ${
           compacto ? 'p-3' : 'p-4'
-        }`}
+        } ${esHorizontal ? 'px-14' : ''}`}
       >
         {/* Capa SVG para flechas dirigidas verticales */}
         <svg
@@ -598,7 +598,7 @@ export function GrafoView({
         {/* Capas por Año: vertical (1º arriba → 5º abajo) o horizontal (1º izquierda → 5º derecha) */}
         {esHorizontal ? (
           <div
-            className={`relative flex w-full min-w-max items-stretch justify-between ${
+            className={`relative flex w-full min-w-max items-start justify-between ${
               compacto ? 'gap-4' : 'gap-6'
             }`}
           >

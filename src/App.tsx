@@ -188,7 +188,11 @@ export default function App() {
 
   return (
     <main className={`min-h-screen transition-colors duration-200 ${fondo}`}>
-      <div className="mx-auto max-w-7xl p-4 sm:p-6">
+      <div
+        className={`mx-auto p-4 sm:p-6 ${
+          estilo === 'grafo-horizontal' ? 'w-full lg:max-w-[78vw]' : 'max-w-7xl'
+        }`}
+      >
         <Header
           carrera={data.carrera}
           plan={planActivo}
