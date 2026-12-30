@@ -79,6 +79,10 @@ export default function App() {
     guardarProgreso(progreso)
   }, [progreso])
 
+  useEffect(() => {
+    document.documentElement.dataset.tema = tema
+  }, [tema])
+
   const planActivo = data
     ? (data.planes.find((p) => p.activo) ?? data.planes[0])
     : undefined
