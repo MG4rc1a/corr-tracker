@@ -317,19 +317,20 @@ export default function App() {
               </>
             )}
 
-            {estilo === 'grafo' && (
-              <GrafoView
-                plan={planVisible}
-                materiasById={materiasById}
-                progreso={progreso}
-                vista={vista}
-                tema={tema}
-                config={config}
-                hoverId={hoverId}
-                onHoverChange={setHoverId}
-                onToggleEstado={handleToggleEstado}
-              />
-            )}
+        {(estilo === 'grafo' || estilo === 'grafo-horizontal') && (
+          <GrafoView
+            plan={planVisible}
+            materiasById={materiasById}
+            progreso={progreso}
+            vista={vista}
+            tema={tema}
+            config={config}
+            orientacion={estilo === 'grafo-horizontal' ? 'horizontal' : 'vertical'}
+            hoverId={hoverId}
+            onHoverChange={setHoverId}
+            onToggleEstado={handleToggleEstado}
+          />
+        )}
         </div>
 
         <PanelPersonalizacion

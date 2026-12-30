@@ -25,6 +25,7 @@ interface GrafoViewProps {
   vista: TipoVista
   tema: TemaColor
   config: ConfigPersonalizacion
+  orientacion: 'vertical' | 'horizontal'
   hoverId: string | null
   onHoverChange: (id: string | null) => void
   onToggleEstado: (materiaEnPlanId: string, materiaId: string) => void
@@ -73,11 +74,13 @@ export function GrafoView({
   vista,
   tema,
   config,
+  orientacion,
   hoverId,
   onHoverChange,
   onToggleEstado,
 }: GrafoViewProps) {
   const [compacto, setCompacto] = useState(false)
+  const esHorizontal = orientacion === 'horizontal'
 
   const containerRef = useRef<HTMLDivElement | null>(null)
   const nodeRefs = useRef<Map<string, HTMLDivElement>>(new Map())
@@ -136,7 +139,7 @@ export function GrafoView({
 
     const rects = new Map<
       string,
-      { left: number; right: number; top: number; bottom: number; cx: number }
+      { left: number; right: number; top: number; bottom: number; cx: number; cy: number }
     >()
     for (const [id, el] of nodeRefs.current.entries()) {
       const r = el.getBoundingClientRect()
@@ -144,11 +147,18 @@ export function GrafoView({
       const right = r.right - containerRect.left + container.scrollLeft
       const top = r.top - containerRect.top + container.scrollTop
       const bottom = r.bottom - containerRect.top + container.scrollTop
-      rects.set(id, { left, right, top, bottom, cx: (left + right) / 2 })
+      rects.set(id, {
+        left,
+        right,
+        top,
+        bottom,
+        cx: (left + right) / 2,
+        cy: (top + bottom) / 2,
+      })
     }
 
-    // Si distribuirEntradas está activo, ordenamos las aristas entrantes por X de origen
-    // para repartirlas uniformemente en el borde superior sin cruces innecesarios.
+    // Si distribuirEntradas está activo, ordenamos las aristas entrantes por la posición
+    // del origen en el eje transversal para repartirlas uniformemente sin cruces innecesarios.
     const slotPorArista = new Map<string, { idx: number; total: number }>()
     if (config.distribuirEntradas) {
       const entrantes = new Map<string, typeof conexiones>()
@@ -158,7 +168,11 @@ export function GrafoView({
         entrantes.set(con.toId, lista)
       }
       for (const lista of entrantes.values()) {
-        lista.sort((a, b) => (rects.get(a.fromId)?.cx ?? 0) - (rects.get(b.fromId)?.cx ?? 0))
+        lista.sort((a, b) =>
+          esHorizontal
+            ? (rects.get(a.fromId)?.cy ?? 0) - (rects.get(b.fromId)?.cy ?? 0)
+            : (rects.get(a.fromId)?.cx ?? 0) - (rects.get(b.fromId)?.cx ?? 0),
+        )
         lista.forEach((con, idx) => {
           slotPorArista.set(con.key, { idx, total: lista.length })
         })
@@ -175,27 +189,46 @@ export function GrafoView({
       if (!from || !to || !fromMep) continue
 
       const estadoOrigen = obtenerEstadoVisual(fromMep, plan, progreso, vista)
-      const startX = from.cx
-      const startY = from.bottom
-
-      let endX = to.cx
       const slot = slotPorArista.get(con.key)
-      if (slot && slot.total > 1) {
-        const pad = Math.min(18, (to.right - to.left) * 0.12)
-        const usable = Math.max(0, to.right - to.left - pad * 2)
-        endX = to.left + pad + (usable * (slot.idx + 0.5)) / slot.total
-      }
-      const endY = to.top
 
-      // Curva suave cuyo vector tangente al llegar sigue la dirección real de la arista
-      // para que la punta de la flecha quede alineada con el cuerpo y no torcida verticalmente.
-      const dx = endX - startX
-      const dyTotal = endY - startY
-      const c1x = startX + dx * 0.18
-      const c1y = startY + dyTotal * 0.45
-      const c2x = endX - dx * 0.18
-      const c2y = endY - dyTotal * 0.45
-      const d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
+      let d: string
+      if (esHorizontal) {
+        // Flujo horizontal: desde borde derecho-centro hacia borde izquierdo
+        const startX = from.right
+        const startY = from.cy
+        const endX = to.left
+        let endY = to.cy
+        if (slot && slot.total > 1) {
+          const pad = Math.min(12, (to.bottom - to.top) * 0.14)
+          const usable = Math.max(0, to.bottom - to.top - pad * 2)
+          endY = to.top + pad + (usable * (slot.idx + 0.5)) / slot.total
+        }
+        const dx = endX - startX
+        const dy = endY - startY
+        const c1x = startX + dx * 0.45
+        const c1y = startY + dy * 0.18
+        const c2x = endX - dx * 0.45
+        const c2y = endY - dy * 0.18
+        d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
+      } else {
+        // Flujo vertical: desde borde inferior-centro hacia borde superior
+        const startX = from.cx
+        const startY = from.bottom
+        let endX = to.cx
+        if (slot && slot.total > 1) {
+          const pad = Math.min(18, (to.right - to.left) * 0.12)
+          const usable = Math.max(0, to.right - to.left - pad * 2)
+          endX = to.left + pad + (usable * (slot.idx + 0.5)) / slot.total
+        }
+        const endY = to.top
+        const dx = endX - startX
+        const dyTotal = endY - startY
+        const c1x = startX + dx * 0.18
+        const c1y = startY + dyTotal * 0.45
+        const c2x = endX - dx * 0.18
+        const c2y = endY - dyTotal * 0.45
+        d = `M ${startX} ${startY} C ${c1x} ${c1y}, ${c2x} ${c2y}, ${endX} ${endY}`
+      }
 
       let tipo: Arista['tipo'] = 'normal'
       if (hoverId) {
@@ -227,11 +260,20 @@ export function GrafoView({
     }
 
     setAristas(nuevas)
-  }, [conexiones, hoverId, requisitosHover, plan, progreso, vista, config.distribuirEntradas])
+  }, [
+    conexiones,
+    hoverId,
+    requisitosHover,
+    plan,
+    progreso,
+    vista,
+    config.distribuirEntradas,
+    esHorizontal,
+  ])
 
   useLayoutEffect(() => {
     recalcularAristas()
-  }, [recalcularAristas, bloquesAnio, compacto])
+  }, [recalcularAristas, bloquesAnio, compacto, esHorizontal])
 
   useEffect(() => {
     const container = containerRef.current
@@ -535,67 +577,127 @@ export function GrafoView({
           })}
         </svg>
 
-        {/* Capas verticales por Año: 1C arriba → Anual en medio → 2C abajo */}
-        <div className={`relative flex flex-col ${compacto ? 'gap-3.5' : 'gap-8'}`}>
-          {bloquesAnio.map((bloque) => (
-            <section
-              key={bloque.anio}
-              className={`flex flex-col ${compacto ? 'gap-2' : 'gap-5'}`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="text-[11px] font-semibold uppercase tracking-wider opacity-65">
-                  {bloque.anio}º Año
-                </span>
-                <div className="h-px flex-1 bg-current opacity-15" />
-              </div>
-
-              {bloque.cuat1.length > 0 && (
-                <div className="flex flex-col items-center gap-1.5">
-                  {!compacto && (
-                    <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
-                      1º Cuatrimestre
-                    </span>
-                  )}
-                  <div
-                    className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
-                  >
-                    {bloque.cuat1.map(renderNodo)}
-                  </div>
+        {/* Capas por Año: vertical (1º arriba → 5º abajo) o horizontal (1º izquierda → 5º derecha) */}
+        {esHorizontal ? (
+          <div
+            className={`relative flex w-full min-w-max items-stretch justify-between ${
+              compacto ? 'gap-4' : 'gap-6'
+            }`}
+          >
+            {bloquesAnio.map((bloque) => (
+              <section key={bloque.anio} className={`flex flex-col ${compacto ? 'gap-2.5' : 'gap-4'}`}>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider opacity-65">
+                    {bloque.anio}º Año
+                  </span>
+                  <div className="h-px flex-1 bg-current opacity-15" />
                 </div>
-              )}
 
-              {bloque.anuales.length > 0 && (
-                <div className="flex flex-col items-center gap-1.5">
-                  {!compacto && (
-                    <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
-                      Anual
-                    </span>
+                <div className={`flex flex-1 flex-col justify-center ${compacto ? 'gap-4' : 'gap-6'}`}>
+                  {bloque.cuat1.length > 0 && (
+                    <div className="flex flex-col items-center gap-1.5">
+                      {!compacto && (
+                        <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
+                          1º C
+                        </span>
+                      )}
+                      <div className={`flex flex-col items-center ${compacto ? 'gap-2' : 'gap-3'}`}>
+                        {bloque.cuat1.map(renderNodo)}
+                      </div>
+                    </div>
                   )}
-                  <div
-                    className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
-                  >
-                    {bloque.anuales.map(renderNodo)}
-                  </div>
-                </div>
-              )}
 
-              {bloque.cuat2.length > 0 && (
-                <div className="flex flex-col items-center gap-1.5">
-                  {!compacto && (
-                    <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
-                      2º Cuatrimestre
-                    </span>
+                  {bloque.anuales.length > 0 && (
+                    <div className="flex flex-col items-center gap-1.5">
+                      {!compacto && (
+                        <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
+                          Anual
+                        </span>
+                      )}
+                      <div className={`flex flex-col items-center ${compacto ? 'gap-2' : 'gap-3'}`}>
+                        {bloque.anuales.map(renderNodo)}
+                      </div>
+                    </div>
                   )}
-                  <div
-                    className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
-                  >
-                    {bloque.cuat2.map(renderNodo)}
-                  </div>
+
+                  {bloque.cuat2.length > 0 && (
+                    <div className="flex flex-col items-center gap-1.5">
+                      {!compacto && (
+                        <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
+                          2º C
+                        </span>
+                      )}
+                      <div className={`flex flex-col items-center ${compacto ? 'gap-2' : 'gap-3'}`}>
+                        {bloque.cuat2.map(renderNodo)}
+                      </div>
+                    </div>
+                  )}
                 </div>
-              )}
-            </section>
-          ))}
-        </div>
+              </section>
+            ))}
+          </div>
+        ) : (
+          <div className={`relative flex flex-col ${compacto ? 'gap-3.5' : 'gap-8'}`}>
+            {bloquesAnio.map((bloque) => (
+              <section
+                key={bloque.anio}
+                className={`flex flex-col ${compacto ? 'gap-2' : 'gap-5'}`}
+              >
+                <div className="flex items-center gap-3">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider opacity-65">
+                    {bloque.anio}º Año
+                  </span>
+                  <div className="h-px flex-1 bg-current opacity-15" />
+                </div>
+
+                {bloque.cuat1.length > 0 && (
+                  <div className="flex flex-col items-center gap-1.5">
+                    {!compacto && (
+                      <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
+                        1º Cuatrimestre
+                      </span>
+                    )}
+                    <div
+                      className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
+                    >
+                      {bloque.cuat1.map(renderNodo)}
+                    </div>
+                  </div>
+                )}
+
+                {bloque.anuales.length > 0 && (
+                  <div className="flex flex-col items-center gap-1.5">
+                    {!compacto && (
+                      <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
+                        Anual
+                      </span>
+                    )}
+                    <div
+                      className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
+                    >
+                      {bloque.anuales.map(renderNodo)}
+                    </div>
+                  </div>
+                )}
+
+                {bloque.cuat2.length > 0 && (
+                  <div className="flex flex-col items-center gap-1.5">
+                    {!compacto && (
+                      <span className="text-[10px] font-medium uppercase tracking-wider opacity-45">
+                        2º Cuatrimestre
+                      </span>
+                    )}
+                    <div
+                      className={`flex flex-wrap justify-center ${compacto ? 'gap-1.5 sm:gap-2.5' : 'gap-2.5 sm:gap-5'}`}
+                    >
+                      {bloque.cuat2.map(renderNodo)}
+                    </div>
+                  </div>
+                )}
+              </section>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   )

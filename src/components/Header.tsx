@@ -33,7 +33,9 @@ interface HeaderProps {
 
 function renderIconoEstilo(id: EstiloLayout) {
   const cls = 'h-3.5 w-3.5'
-  return id === 'bento' ? <LayoutGrid className={cls} /> : <GitFork className={cls} />
+  if (id === 'bento') return <LayoutGrid className={cls} />
+  if (id === 'grafo-horizontal') return <GitFork className={`${cls} rotate-90`} />
+  return <GitFork className={cls} />
 }
 
 export function Header({

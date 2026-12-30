@@ -1,9 +1,14 @@
-export type EstiloLayout = 'bento' | 'grafo'
+export type EstiloLayout = 'bento' | 'grafo' | 'grafo-horizontal'
 export type TemaColor = 'light' | 'dark'
 
 export const OPCIONES_ESTILO: { id: EstiloLayout; label: string; descripcion: string }[] = [
   { id: 'bento', label: 'Bento', descripcion: 'Tarjetas modulares con resumen' },
-  { id: 'grafo', label: 'Grafo', descripcion: 'Grafo dirigido con flechas SVG' },
+  { id: 'grafo', label: 'Grafo', descripcion: 'Grafo vertical (arriba → abajo)' },
+  {
+    id: 'grafo-horizontal',
+    label: 'Grafo Horizontal',
+    descripcion: 'Años en columnas (izquierda → derecha)',
+  },
 ]
 
 export interface OpcionCarrera {

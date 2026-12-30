@@ -59,6 +59,7 @@ function PreviewLinea({
 }) {
   const dash = getDashArray(estiloLinea, espaciado)
   const endX = tipoFlecha === 'ninguna' ? ancho - 4 : ancho - 10
+
   return (
     <svg width={ancho} height={16} viewBox={`0 0 ${ancho} 16`} className="block">
       <line
@@ -122,6 +123,8 @@ export function PanelPersonalizacion({
       },
     })
   }
+
+  const esGrafo = estilo === 'grafo' || estilo === 'grafo-horizontal'
 
   return (
     <aside className="fixed right-4 top-4 z-40">
@@ -214,7 +217,7 @@ export function PanelPersonalizacion({
           <div className="mb-4 flex flex-col gap-3 border-t border-current/10 pt-3">
             <span className="text-xs font-semibold">Línea / Flechas y Colores</span>
 
-            {estilo === 'grafo' && (
+            {esGrafo && (
               <>
                 {/* Selector tipo draw.io: preview de línea + espaciado numérico */}
                 <div className="flex items-center gap-2">
